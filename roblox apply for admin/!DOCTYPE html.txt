@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roblox Admin Apply</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap');
+body, html { margin:0; padding:0; height:100%; overflow:hidden; font-family:'Orbitron', sans-serif; background:url('https://i.imgur.com/yourImage.jpg') no-repeat center center/cover; position:relative;}
+#apply-btn {position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) translateY(100px); padding:25px 50px; font-size:24px; color:#0ff; border:2px solid #0ff; border-radius:12px; text-align:center; cursor:pointer; text-transform:uppercase; letter-spacing:2px; background:rgba(0,0,0,0.2); box-shadow:0 0 20px #0ff,0 0 40px #0ff,0 0 60px #0ff inset; opacity:0; transition:all 1s ease-out; z-index:10;}
+#apply-btn.show {transform:translate(-50%,-50%) translateY(0); opacity:1;}
+#apply-form {position:fixed; top:50%; left:50%; transform:translate(-50%,-50%) scale(0); background:rgba(0,0,0,0.8); padding:30px; border-radius:15px; color:#0ff; z-index:20; text-align:center; width:300px; transition: transform 0.5s ease;}
+#apply-form.show {transform:translate(-50%,-50%) scale(1);}
+#apply-form input,#apply-form button {width:80%; padding:10px; margin:10px 0; border-radius:8px; border:none; outline:none; font-size:16px;}
+#apply-form button {background:#0ff; color:black; font-weight:bold; cursor:pointer; box-shadow:0 0 10px #0ff;}
+canvas {position:fixed; top:0; left:0; pointer-events:none; z-index:5;}
+</style>
+</head>
+<body>
+<canvas id="ripple"></canvas>
+<div id="apply-btn">CLICK TO APPLY FOR ADMIN</div>
+<div id="apply-form">
+<h2>Apply Now</h2>
+<form id="form">
+<input type="text" name="reason" placeholder="Why do you want to be admin?" required><br>
+<input type="text" name="discord" placeholder="Your Discord username" required><br>
+<input type="text" name="roblox" placeholder="Your Roblox username" required><br>
+<button type="submit">Send Application</button>
+</form>
+</div>
+<script>
+window.addEventListener('load',()=>{document.getElementById('apply-btn').classList.add('show');});
+document.getElementById('apply-btn').addEventListener('click',()=>{document.getElementById('apply-form').classList.add('show');});
+document.getElementById('form').addEventListener('submit',(e)=>{
+e.preventDefault();
+const reason=e.target.reason.value;
+const discord=e.target.discord.value;
+const roblox=e.target.roblox.value;
+window.location.href=`mailto:ritu.anay1singh@gmail.com?subject=Admin Application&body=Reason: ${reason}%0ADiscord: ${discord}%0ARoblox: ${roblox}`;
+alert("Email client opened. Please send your application!");
+});
+const canvas=document.getElementById('ripple'); const ctx=canvas.getContext('2d'); canvas.width=window.innerWidth; canvas.height=window.innerHeight; let ripples=[]; window.addEventListener('resize',()=>{canvas.width=window.innerWidth; canvas.height=window.innerHeight;});
+function createRipple(x,y){ripples.push({x,y,radius:0,alpha:1});}
+function animateRipples(){ctx.clearRect(0,0,canvas.width,canvas.height); ripples.forEach((r,i)=>{ctx.beginPath();ctx.arc(r.x,r.y,r.radius,0,Math.PI*2);ctx.strokeStyle=`rgba(0,255,255,${r.alpha})`;ctx.lineWidth=2;ctx.stroke(); r.radius+=2;r.alpha-=0.02;if(r.alpha<=0) ripples.splice(i,1);}); requestAnimationFrame(animateRipples);}
+animateRipples(); document.addEventListener('mousemove',e=>createRipple(e.clientX,e.clientY));
+document.addEventListener('click',e=>createRipple(e.clientX,e.clientY));
+</script>
+</body>
+</html>
